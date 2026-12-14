@@ -1,0 +1,17 @@
+{
+  "name": "ultimate-football-card-universe",
+  "version": "1.0.0",
+  "description": "Football Card Universe Backend",
+  "keywords": [
+    "football",
+    "cards",
+    "backend"
+  ],
+  "license": "ISC",
+  "author": "Mominul_Islam_Manik",
+  "type": "commonjs",
+  "main": "src/server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
