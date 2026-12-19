@@ -1,5 +1,5 @@
 const { createPackSchema } = require("./pack.validation");
-const { createPack, getAllPacks } = require("./pack.service");
+const { createPack, getAllPacks, openPack } = require("./pack.service");
 const uploadToCloudinary = require("../../utils/uploadToCloudinary");
 
 async function createPackHandler(req, res, next) {
@@ -46,4 +46,23 @@ async function getAllPacksHandler(req, res, next) {
     }
 }
 
-module.exports = { createPackHandler, getAllPacksHandler };
+async function openPackHandler(req, res, next) {
+    try {
+        const { packId } = req.params;
+        const result = await openPack(req.user.userId, packId);
+
+        res.status(200).json({
+            success: true,
+            message: "Pack opened successfully",
+            data: {
+                pack: { id: result.pack._id, name: result.pack.name },
+                player: result.player,
+                userCard: result.userCard,
+            },
+        });
+    } catch (error) {
+        next(error);
+    }
+}
+
+module.exports = { createPackHandler, getAllPacksHandler, openPackHandler };

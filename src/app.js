@@ -4,6 +4,9 @@ const authRoutes = require("./modules/auth/auth.routes");
 const playerRoutes = require("./modules/players/player.routes");
 const packRoutes = require("./modules/packs/pack.routes");
 const { protect, authorize } = require("./middlewares/auth.middleware");
+const walletRoutes = require("./modules/wallet/wallet.routes");
+const spinRoutes = require("./modules/spin/spin.routes");
+const collectionRoutes = require("./modules/collection/collection.routes");
 
 app.use(express.json());
 
@@ -29,6 +32,10 @@ app.use("/api/players", playerRoutes);
 app.use("/api/admin/players", playerRoutes);
 app.use("/api/packs", packRoutes);
 app.use("/api/admin/packs", packRoutes);
+app.use("/api/wallet", walletRoutes);
+app.use("/api/spin", spinRoutes);
+app.use("/api/collection", collectionRoutes);
+
 
 // 404 handler
 app.use((req, res) => {
