@@ -70,4 +70,46 @@ async function openPack(userId, packId) {
     return { pack, player, userCard };
 }
 
-module.exports = { createPack, getAllPacks, openPack };
+async function updatePack(packId, data) {
+    const pack = await Pack.findByIdAndUpdate(packId, data, { new: true, runValidators: true });
+    if (!pack) {
+        const error = new Error("Pack not found");
+        error.status = 404;
+        throw error;
+    }
+    return pack;
+}
+
+async function togglePublishPack(packId) {
+    const pack = await Pack.findById(packId);
+    if (!pack) {
+        const error = new Error("Pack not found");
+        error.status = 404;
+        throw error;
+    }
+    pack.published = !pack.published;
+    await pack.save();
+    return pack;
+}
+
+async function toggleDisablePack(packId) {
+    const pack = await Pack.findById(packId);
+    if (!pack) {
+        const error = new Error("Pack not found");
+        error.status = 404;
+        throw error;
+    }
+    pack.isDisabled = !pack.isDisabled;
+    await pack.save();
+    return pack;
+}
+
+// module.exports আপডেট করুন:
+module.exports = { 
+    createPack, 
+    getAllPacks, 
+    openPack, 
+    updatePack, 
+    togglePublishPack, 
+    toggleDisablePack 
+};

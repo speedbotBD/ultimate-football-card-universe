@@ -1,5 +1,5 @@
 const { createPlayerSchema } = require("./player.validation");
-const { createPlayer, getAllPlayers } = require("./player.service");
+const { createPlayer, getAllPlayers, updatePlayer, togglePublishPlayer, toggleDisablePlayer } = require("./player.service");
 const uploadToCloudinary = require("../../utils/uploadToCloudinary");
 
 async function createPlayerHandler(req, res, next) {
@@ -46,4 +46,37 @@ async function getAllPlayersHandler(req, res, next) {
     }
 }
 
-module.exports = { createPlayerHandler, getAllPlayersHandler };
+async function updatePlayerHandler(req, res, next) {
+    try {
+        const player = await updatePlayer(req.params.id, req.body);
+        res.status(200).json({ success: true, message: "Player updated", data: player });
+    } catch (error) {
+        next(error);
+    }
+}
+
+async function togglePublishHandler(req, res, next) {
+    try {
+        const player = await togglePublishPlayer(req.params.id);
+        res.status(200).json({ success: true, message: `Player ${player.published ? "published" : "unpublished"}`, data: player });
+    } catch (error) {
+        next(error);
+    }
+}
+
+async function toggleDisableHandler(req, res, next) {
+    try {
+        const player = await toggleDisablePlayer(req.params.id);
+        res.status(200).json({ success: true, message: `Player ${player.isDisabled ? "disabled" : "enabled"}`, data: player });
+    } catch (error) {
+        next(error);
+    }
+}
+
+module.exports = {
+    createPlayerHandler,
+    getAllPlayersHandler,
+    updatePlayerHandler,
+    togglePublishHandler,
+    toggleDisableHandler,
+};

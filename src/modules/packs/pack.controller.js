@@ -1,5 +1,8 @@
 const { createPackSchema } = require("./pack.validation");
-const { createPack, getAllPacks, openPack } = require("./pack.service");
+const { 
+    createPack, getAllPacks, openPack, 
+    updatePack, togglePublishPack, toggleDisablePack 
+} = require("./pack.service");
 const uploadToCloudinary = require("../../utils/uploadToCloudinary");
 
 async function createPackHandler(req, res, next) {
@@ -65,4 +68,39 @@ async function openPackHandler(req, res, next) {
     }
 }
 
-module.exports = { createPackHandler, getAllPacksHandler, openPackHandler };
+async function updatePackHandler(req, res, next) {
+    try {
+        const pack = await updatePack(req.params.id, req.body);
+        res.status(200).json({ success: true, message: "Pack updated", data: pack });
+    } catch (error) {
+        next(error);
+    }
+}
+
+async function togglePublishHandler(req, res, next) {
+    try {
+        const pack = await togglePublishPack(req.params.id);
+        res.status(200).json({ success: true, message: `Pack ${pack.published ? "published" : "unpublished"}`, data: pack });
+    } catch (error) {
+        next(error);
+    }
+}
+
+async function toggleDisableHandler(req, res, next) {
+    try {
+        const pack = await toggleDisablePack(req.params.id);
+        res.status(200).json({ success: true, message: `Pack ${pack.isDisabled ? "disabled" : "enabled"}`, data: pack });
+    } catch (error) {
+        next(error);
+    }
+}
+
+// module.exports আপডেট করুন:
+module.exports = { 
+    createPackHandler, 
+    getAllPacksHandler, 
+    openPackHandler, 
+    updatePackHandler, 
+    togglePublishHandler, 
+    toggleDisableHandler 
+};
