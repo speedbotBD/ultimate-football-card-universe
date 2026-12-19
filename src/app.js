@@ -7,6 +7,7 @@ const { protect, authorize } = require("./middlewares/auth.middleware");
 const walletRoutes = require("./modules/wallet/wallet.routes");
 const spinRoutes = require("./modules/spin/spin.routes");
 const collectionRoutes = require("./modules/collection/collection.routes");
+const leaderboardRoutes = require("./modules/leaderboard/leaderboard.routes");
 
 app.use(express.json());
 
@@ -35,6 +36,7 @@ app.use("/api/admin/packs", packRoutes);
 app.use("/api/wallet", walletRoutes);
 app.use("/api/spin", spinRoutes);
 app.use("/api/collection", collectionRoutes);
+app.use("/api/leaderboard", leaderboardRoutes);
 
 
 // 404 handler
