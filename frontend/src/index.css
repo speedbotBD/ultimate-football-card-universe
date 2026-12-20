@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+:root {
+  --gold: #f5c542;
+  --gold-2: #d4a017;
+}
+
+body {
+  background: radial-gradient(circle at top, #101a2b 0%, #05070c 60%);
+  color: #e5e7eb;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+}
+
+.gold-text { color: var(--gold); }
+.btn-gold {
+  background: linear-gradient(135deg, #f5c542, #d4a017);
+  color: #0a0f18;
+  font-weight: 700;
+  border-radius: 0.6rem;
+  padding: 0.6rem 1.2rem;
+  transition: all 0.2s;
+}
+.btn-gold:hover { filter: brightness(1.1); }
+.btn-gold:disabled { opacity: 0.5; cursor: not-allowed; }

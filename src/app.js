@@ -8,7 +8,9 @@ const walletRoutes = require("./modules/wallet/wallet.routes");
 const spinRoutes = require("./modules/spin/spin.routes");
 const collectionRoutes = require("./modules/collection/collection.routes");
 const leaderboardRoutes = require("./modules/leaderboard/leaderboard.routes");
+const cors = require("cors");
 
+app.use(cors());
 app.use(express.json());
 
 app.get("/api/health", (req, res) => {
